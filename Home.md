@@ -18,3 +18,7 @@ This fork of the Phenobox-repo adds the [parametrization data file and the posit
 (size 10, high torque, 360°, with 1.5m flexible type motor cable, for LECP6 PNP controller, 1.5m I/O cable)\
 [Controller - Actuator Wiring Documentation](https://www.smcworld.com/assets/manual/other/files/haisen-lecp6a6-en.pdf)
 
+* Instead of the Canon DSLR used in the original system we use a Nikon D5600.
+
+*
+
