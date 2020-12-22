@@ -15,5 +15,6 @@ But full control of the actuator is not possible that way as there is probably a
 This fork of the Phenobox-repo adds the [parametrization data file and the position data file](https://github.com/llozi/PhenoBox-System/tree/master/phenobox/LER10K_LECP6/Drive_Setup) which may be loaded to the motor controller using the SMC software.\
 [Motor Controller (LECP6) Documentation](https://www.smcworld.com/assets/manual/en-jp/files/JXCx-OMT0011.pdf)\
 [Rotary Table Actuator (LER10K-1-R16P1) Documentation](https://www.smcworld.com/assets/manual/en-jp/files/LER0-OM00303.zip)\
-(size 10, high torque, 360°, with 1.5m flexible type motor cable, for LECP6 PNP controller, 1.5m I/O cable)
+(size 10, high torque, 360°, with 1.5m flexible type motor cable, for LECP6 PNP controller, 1.5m I/O cable)\
+[Controller - Actuator Wiring Documentation](https://www.smcworld.com/assets/manual/other/files/haisen-lecp6a6-en.pdf)
 
