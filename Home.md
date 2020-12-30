@@ -22,3 +22,6 @@ This fork of the Phenobox-repo adds the [parametrization data file and the posit
 
 *
 
+## TODO
+
+* The phenobox software crashes with a call stack trace when the phenopipe server is not setup properly. The phenobox software should catch any exceptions and put itself back into a clean starting state instead.
