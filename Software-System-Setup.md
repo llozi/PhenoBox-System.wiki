@@ -50,3 +50,64 @@ For installing some of the python module prerequisites the development tool chai
 
 Install a few tools for convenience:\
 `yum install vim-enhanced.x86_64 screen.x86_64 mc.x86_64 gpm.x86_64`
+
+## Setup Apache with `mod_wsgi`
+
+To test the working of Apache together with a wsgi application, we set up a trivial Flask app.
+
+Create a virtual environment for the application:\
+`python3 -m venv /path/to/new/virtual/environment`
+
+Change to the directory of that new environment and create a trivial Flask application `flask_hello.py`.
+```
+from flask import Flask
+app = Flask(__name__)
+
+@app.route('/')
+def hello_world():
+    return 'Hello World!'
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0', port=5000)
+```
+
+Create a `flask_hello.wsgi` file for that application:
+```
+import sys
+if sys.version_info[0] < 3:       # require python3
+ raise Exception("Python3 required! Current (wrong) version: '%s'" % sys.version_info)
+
+sys.path.append('/home/PMI/py3envs/phenopipe-web')
+
+from flask_hello import app as application
+```
+
+Create `/etc/httpd/conf.d/flask_test.conf` with the following contents:
+
+```
+<VirtualHost *\>
+    ServerName server_host
+    ServerAdmin admin@subdomain.domain
+
+    DocumentRoot /var/www/html
+
+    WSGIDaemonProcess flaskapplication user=PMI group=PMI python-home=/python3venvs/phenopipe-web threads=5
+    WSGIScriptAlias / /python3venvs/phenopipe-web/flask_hello.wsgi
+
+    <Directory /python3venvs/phenopipe-web>
+        WSGIProcessGroup flaskapplication
+        WSGIApplicationGroup %{GLOBAL}
+        AllowOverride none
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+
+Comment out all lines in `/etc/httpd/conf.d/welcome.conf` to disable the default welcome page.
+
+To start Apache web server:\
+`systemctl start httpd`\
+To enable start of Apache on boot:\
+`systemctl enable httpd`
+
+Now we may point the web browser to `http://server_host/` and a page showing "Hello World!" should be displayed.
