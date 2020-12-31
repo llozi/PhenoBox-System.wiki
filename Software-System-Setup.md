@@ -37,10 +37,12 @@ For installing some of the python module prerequisites the development tool chai
 `yum install centos-release-scl`\
 `yum install rh-python36`
 
-`yum install libffi-devel.x86_64`
+`yum install libffi-devel.x86_64`\
+`yum install libxml2-devel.x86_64`\
+`yum install libxslt-devel.x86_64`\
+`yum install libpqxx-devel.x86_64`\
+`yum install openldap-devel.x86_64`
 
-`yum install httpd.x86_64`\
-`yum install python3-mod_wsgi.x86_64`\
 `yum install openldap-servers.x86_64`\
 `yum install postgresql-server.x86_64`
 
@@ -53,9 +55,13 @@ Install a few tools for convenience:\
 
 ## Setup Apache with `mod_wsgi`
 
+Install Apache and mod_wsgi in the python3 version:\
+`yum install httpd.x86_64`\
+`yum install python3-mod_wsgi.x86_64`\
+
 To test the working of Apache together with a wsgi application, we set up a trivial Flask app.
 
-Create a virtual environment for the application:\
+Create a virtual environment for the application (further on called `/python3venvs`):\
 `python3 -m venv /path/to/new/virtual/environment`
 
 Change to the directory of that new environment and create a trivial Flask application `flask_hello.py`.
@@ -77,7 +83,7 @@ import sys
 if sys.version_info[0] < 3:       # require python3
  raise Exception("Python3 required! Current (wrong) version: '%s'" % sys.version_info)
 
-sys.path.append('/home/PMI/py3envs/phenopipe-web')
+sys.path.append('/python3venvs/phenopipe-web')
 
 from flask_hello import app as application
 ```
@@ -111,3 +117,54 @@ To enable start of Apache on boot:\
 `systemctl enable httpd`
 
 Now we may point the web browser to `http://server_host/` and a page showing "Hello World!" should be displayed.
+
+### Setting up phenopipe-web
+
+Copy the contents of the `phenopipe-web` directory over to the virtual environment directory.\
+`cp -r path_to_github_clone/phenopipe-web/* /python3venvs`
+
+In the active virtual environment setup before, install all the requirements using pip:\
+`pip install -r requirements.txt`
+
+`enum-0.4.6` fails to build here. with an error message:\
+`AttributeError: module 'enum' has no attribute 'IntFlag'`\
+The reason is not clear so far, none of the web search hits revealed anything helpful.
+Nonetheless enum module is installed site wide if `rh-python36` is installed.
+So, probably we don't need to install `enum-0.4.6`.\
+`python-ldap-2.4.30` does not build as well, so I tried with current version 3.3.1.
+
+Delete the following from `requirements.txt`:
+```
+enum==0.4.6                                                                                                   
+enum34==1.1.6                                                                                                 
+python-ldap==2.4.30
+```
+
+# Not Apache + mod_wsgi but `uwsgi`?
+
+`systemctl stop httpd`\
+`yum install uwsgi.x86_64`\
+`yum install uwsgi-plugin-python36.x86_64`\
+`yum install uwsgi-router-http.x86_64`\
+`yum install mod_proxy_uwsgi.x86_64`
+
+Apache may be used as a proxy in front of `uwsgi`:\
+Make `mod_proxy_uwsgi` be loaded, add following line to `/etc/httpd/conf.modules.d/10-wsgi-python3.conf`:\
+`LoadModule proxy_uwsgi_module modules/mod_proxy_uwsgi.so`
+
+Change `/etc/httpd/conf.d/flask_test.conf` so it simply passes requests to `uwsgi`:
+```
+<VirtualHost *>
+    ServerName server_host
+    ServerAdmin admin@subdomain.domain
+
+    DocumentRoot /var/www/html
+
+    ProxyPass "/" "uwsgi://localhost:9090/"
+</VirtualHost>
+```
+
+Here the command to run my trivial flask test app on `uwsgi`:\
+`uwsgi --plugin python36,http --virtualenv /python3venvs/phenopipe-web --socket 127.0.0.1:9090 --wsgi-file flask_hello.py --callable app`
+
+
