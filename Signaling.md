@@ -2,18 +2,18 @@
 
 | Color | State | Meaning | Mitigations |
 | ----- | ----- | ------- | ----------- |
-| Green | Solid | Ready   | |
-| Blue  | Solid | Working | |
-| Orange| Solid | Unable to read QR code| Ensure QR code faces camera and is clean and visible |
-| Red   | Solid | Unable to upload picture| Check server status.|
-| Red   | Solid | Unable to load data from server| Check server status.|
-| Red   | Solid | Unable to authenticate to server| Check server status.|
-| Red   | Solid | Unable to create snapshot on server| Check server status.|
-| Red   | Solid | Unable to connect to server| Check connection to server. Check server status.|
-| Orange; Blue | Blinking; Blinking | Door was opened unexpectedly | Close door and start again.|
-| Orange | Blinking | Unable to capture image | Check camera focus settings. Restart camera|
-| Orange | Blinking | Unable to Connect to camera | Check connection to camera. Restart camera.|
-| Orange | Blinking | Unable to retrieve image from camera | Check connection to camera. Restart Camera.|
-| Blue | Blinking | Plant already processed for current timestamp | Complete current timestamp|
-| Green; Blue | Blinking; Blinking | Shutting down | Wait|
+| &#x1F7E9; Green | Solid | Ready   | |
+| &#x1F7E6; Blue  | Solid | Working | |
+| &#x1F7E7; Orange| Solid | Unable to read QR code| Ensure QR code faces camera and is clean and visible |
+| &#x1F7E5; Red   | Solid | Unable to upload picture| Check server status.|
+| &#x1F7E5; Red   | Solid | Unable to load data from server| Check server status.|
+| &#x1F7E5; Red   | Solid | Unable to authenticate to server| Check server status.|
+| &#x1F7E5; Red   | Solid | Unable to create snapshot on server| Check server status.|
+| &#x1F7E5; Red   | Solid | Unable to connect to server| Check connection to server. Check server status.|
+| &#x1F7E7; Orange; &#x1F7E6; Blue | Blinking; Blinking | Door was opened unexpectedly | Close door and start again.|
+| &#x1F7E7; Orange | Blinking | Unable to capture image | Check camera focus settings. Restart camera|
+| &#x1F7E7; Orange | Blinking | Unable to Connect to camera | Check connection to camera. Restart camera.|
+| &#x1F7E7; Orange | Blinking | Unable to retrieve image from camera | Check connection to camera. Restart Camera.|
+| &#x1F7E6; Blue | Blinking | Plant already processed for current timestamp | Complete current timestamp|
+| &#x1F7E9; Green; &#x1F7E6; Blue | Blinking; Blinking | Shutting down | Wait|
 
