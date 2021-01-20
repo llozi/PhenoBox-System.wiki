@@ -51,6 +51,15 @@ mount_removable=0
 see: [Disable automount](https://www.raspberrypi.org/forums/viewtopic.php?t=91677#p641130)
 
 
+## phenobox_standalone
+
+To make the Phenobox photobox usable without the web services proposed by the original authors, a variant called `phenobox_standalone` has been implemented.
+
+The phenobox_standalone variant uses python3, [jim-easterbrook's libgphoto2 binding to python3](https://github.com/jim-easterbrook/python-gphoto2)...
+
+It also adds a SIGUSR1 handler which can be used to simulate a start button press to be able to invoke a photo capture procedure remotely.
+The command to remotely invoke the capture procedure could look as follows: \
+`` kill -USR1 `ps ax -o pid,cmd | grep '^ *[[:digit:]]\+ *python3 phenobox_standalone.py production_config.ini' | sed -n -e 's/^[[:space:]]*\([[:digit:]]\+\) .*$/\1/p'` ``
 
 ## TODO
 
