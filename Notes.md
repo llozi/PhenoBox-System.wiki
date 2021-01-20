@@ -42,7 +42,7 @@ see [Raspberry Pi DSLR Camera Control](https://pimylifeup.com/raspberry-pi-dslr-
 The automount functionality is provided by `gvfsd-gphoto2`.\
 I didn't find out yet, the proper way to prevent `gvfs-gphoto2-volume-monitor` and `gvfsd-gphoto2` from getting started and the camera's USB getting claimed. When no X-session is started these should not get started aswell.\
 see e.g. [this dicussion](https://github.com/gphoto/gphoto2/issues/181)\
-One way to prevent the camera's USB claimed by gvfs, is to disable auto-mount completely in the Preferences -> Volume Management. Or edit `~/.config/pcmanfm/LXDE/pcmanfm.conf` to:
+One way to prevent the camera's USB claimed by gvfs, is to disable auto-mount completely in the Preferences -> Volume Management. Or edit `~/.config/pcmanfm/LXDE-pi/pcmanfm.conf` to:
 ```
 [volume]
 mount_on_startup=0
