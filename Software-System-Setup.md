@@ -28,6 +28,12 @@ Package `cifs-utils` needs to be installed:\
 `/etc/fstab` entry to mount samba share on boot:\
 `//phenopipe_host/image_share/ /path/to/mount_point cifs uid=pi,gid=pi,rw,credentials=/path/to/credentials 0 0`
 
+The above `/etc/fstab`-entry makes a `mount -a`-command work but does not work for automatic mount on boot.
+The reason seems to be that the network must be functional at the time of mount which it isn't.
+
+The easiest solution to that problem is to go into `raspi-config` and under the "Boot Options" menu, enable
+the "Wait for network at boot" option (see [AskUbuntu: CIFS mount through fstab not mounting at boot, answered by "Chris"](https://askubuntu.com/questions/399643/cifs-mount-through-fstab-not-mounting-at-boot#)
+
 
 ## Install and Configure phenopipe-web Software
 
