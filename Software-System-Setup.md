@@ -34,6 +34,37 @@ The reason seems to be that the network must be functional at the time of mount 
 The easiest solution to that problem is to go into `raspi-config` and under the "Boot Options" menu, enable
 the "Wait for network at boot" option (see [AskUbuntu: CIFS mount through fstab not mounting at boot, answered by "Chris"](https://askubuntu.com/questions/399643/cifs-mount-through-fstab-not-mounting-at-boot#)
 
+### Start phenobox software on boot
+
+To run phenobox software as a service which gets automatically started, a `systemd` unit is created:
+
+`systemctl edit --force --full phenobox.service` \
+creates the unit and opens the text editor to be able to write down the configuration. \
+The following unit configuration allows to manage the phenobx software as a service: 
+
+```
+[Unit]
+Description=Phenobox standalone
+After=network-online.target
+
+[Service]
+Type=idle
+WorkingDirectory=<path to github repo>/PhenoBox-System/phenobox/phenobox_standalone
+ExecStart=/usr/bin/python3 <path to github repo>/PhenoBox-System/phenobox/phenobox_standalone/phenobox_standalone.py production_config.ini
+Restart=always
+User=pi
+Group=pi
+
+[Install]
+WantedBy=multi-user.target
+```
+
+`systemctl start phenobox.service` \
+starts the service and \
+`systemctl enable phenobox.service` \
+makes the service to be started automatically at boot time.
+
+
 
 ## Install and Configure phenopipe-web Software
 
