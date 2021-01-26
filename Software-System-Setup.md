@@ -20,6 +20,15 @@ To analyze the restrictions imposed, SElinux may be set to "Permissive" mode whe
 Proper policies should be set on the affected files and directories and mode set back to "Enforcing" after having determined what is needed:\
 `setenforce Enforcing`
 
+### Configure SELinux for the Shared Directory
+
+Set the `samba_share_t` context on the directory to share: \
+`semanage fcontext -a -t samba_share_t '</path/to/shared/directory>(/.*)?'` \
+`restorecon -R -v </path/to/shared/directory>`
+
+see: [selinuxproject.org: SambaRecipes](https://selinuxproject.org/page/SambaRecipes)
+
+
 ### Mount Samba Share on Raspberry Pi
 
 Package `cifs-utils` needs to be installed:\
